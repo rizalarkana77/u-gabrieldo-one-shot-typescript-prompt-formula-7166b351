@@ -26,6 +26,10 @@ FORMULA = (
 
 
 def main() -> None:
+    if not FORMULA.strip():
+        raise SystemExit("formula is empty or whitespace-only")
+    if len(FORMULA) > 1000:
+        raise SystemExit(f"formula is {len(FORMULA)} characters, over the 1000-character gate")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
